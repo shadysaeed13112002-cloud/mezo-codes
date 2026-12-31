@@ -33,5 +33,5 @@ for pid, _ in PAGES:
     r = lambda n: open(f'src/{pid}/{n}', newline='', encoding='utf-8').read()
     doc = WRAP.replace('{{T}}', html.escape(r('title.txt'))).replace('{{H}}', r('header.html')).replace('{{B}}', r('body.html')).replace('{{F}}', r('footer.html'))
     doc = doc.replace('<script src="https://api.gammal.tech/sdk-web.js"></script>', '')
-    for a, z in (('href="/how-to-order"', 'href="preview-how-to-order.html"'), ('href="/#', 'href="preview.html#'), ('href="/"', 'href="preview.html"')): doc = doc.replace(a, z)
+    for a, z in (('href="/contact-5182a19"', 'href="preview-contact.html"'), ('href="/how-to-order"', 'href="preview-how-to-order.html"'), ('href="/#', 'href="preview.html#'), ('href="/"', 'href="preview.html"')): doc = doc.replace(a, z)
     open(NAME[pid], 'w', encoding='utf-8', newline='').write(doc)
